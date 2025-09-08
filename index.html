@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourav's Collection - Online Shopping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    .hero {
+      background: linear-gradient(135deg, #f3b0df 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background-color: #ee43ac;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #199e97;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-gray-800">Sourav's Collection</h1>
+    <nav class="space-x-4">
+      <a href="#home" class="text-blue-500 hover:text-red-700">Home</a>
+      <a href="#products" class="text-blue-500 hover:text-red-700">Products</a>
+      <button id="cart-btn" class="text-blue-500 hover:text-red-700">Cart (0)</button>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2 class="text-5xl font-bold mb-4">Welcome to Sourav's Collection</h2>
+    <p class="text-xl mb-6">Discover amazing products curated just for you!</p>
+    <a href="#products" class="btn-primary px-6 py-3 inline-block">Shop Now</a>
+  </section>
+
+  <section id="products" class="py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-15">Our Products</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dc5bd7f5-ec70-4d4a-a5d1-21e666d941cb.png" alt="Elegant men's premium leather wallet in black and brown, showcasing multiple card slots and sleek zipper compartment for coins, displayed on a modern wooden surface with subtle lighting" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Premium Leather Wallet</h3>
+        <p class="text-gray-600 mb-4">High-quality leather wallet with multiple compartments.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 500.99</span>
+        <button onclick="addToCart('Premium Leather Wallet', 49.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d85af204-16c2-4478-a1ed-f1477eafd2d9.png" alt="Stylish women's silk scarf in vibrant floral patterns, soft and lightweight fabric with tasseled edges, draped elegantly over a mannequin neck for fashion display" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Silk Scarf</h3>
+        <p class="text-gray-600 mb-4">Beautiful silk scarf with intricate designs.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 300.99</span>
+        <button onclick="addToCart('Silk Scarf', 29.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d14c92e8-10e5-4d0f-b2fe-7cc360caf13b.png" alt="Modern smartwatch with touchscreen display in silver case, leather strap, showing fitness tracking features and notifications on a sleek digital interface" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Smartwatch</h3>
+        <p class="text-gray-600 mb-4">Advanced smartwatch with fitness tracking.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 199.99</span>
+        <button onclick="addToCart('Smartwatch', 199.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aa6d6231-8dee-4cb6-b915-5f3d825d867e.png" alt="Classic sunglasses with polarized lenses in black frames, oversized design for sun protection, featured on a beach setting with ocean backdrop and sand" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Polarized Sunglasses</h3>
+        <p class="text-gray-600 mb-4">UV-protective sunglasses for style and comfort.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 79.99</span>
+        <button onclick="addToCart('Polarized Sunglasses', 79.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a2d8e5eb-7e1c-4988-bf96-e54034f7e87f.png" alt="Luxurious perfume bottle in gold and black, elegant minimalist design with spray nozzle, surrounded by fresh flower petals and soft lighting for a premium fragrance advertisement" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Luxury Perfume</h3>
+        <p class="text-gray-600 mb-4">Exquisite fragrance with long-lasting scent.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 99.99</span>
+        <button onclick="addToCart('Luxury Perfume', 99.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+      <div class="product-card bg-white rounded-lg shadow-md p-6 text-center">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/48ddcdea-c7b6-4aa7-9169-76516f30d676.png" alt="Cozy knit sweater in soft beige wool, featuring cable knit pattern, round neckline, and long sleeves, modeled on a person in autumn setting with falling leaves" class="mx-auto mb-4 w-64 h-64 object-cover rounded" />
+        <h3 class="text-xl font-semibold mb-2">Knit Sweater</h3>
+        <p class="text-gray-600 mb-4">Warm and cozy knitted sweater for all seasons.</p>
+        <span class="text-lg font-bold text-blue-600">Rs. 59.99</span>
+        <button onclick="addToCart('Knit Sweater', 59.99)" class="btn-primary mt-4 block w-full">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white py-6 text-center">
+    <p>© 2023 Sourav Collection. All rights reserved.</p>
+  </footer>
+
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span onclick="closeCart()" class="close cursor-pointer float-right text-2xl">&times;</span>
+      <h3 class="text-2xl font-bold mb-4">Your Cart</h3>
+      <div id="cart-items">
+        <!-- Cart items will be populated here -->
+      </div>
+      <div class="text-right">
+        <strong>Total: $<span id="cart-total">0.00</span></strong>
+      </div>
+      <button onclick="closeCart()" class="btn-primary mt-4 mr-4">Continue Shopping</button>
+      <button onclick="checkout()" class="btn-primary mt-4">Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      total += price;
+      updateCartButton();
+      alert(`${name} added to cart!`);
+    }
+
+    function updateCartButton() {
+      document.getElementById('cart-btn').textContent = `Cart (${cart.length})`;
+    }
+
+    function showCart() {
+      const cartItemsDiv = document.getElementById('cart-items');
+      cartItemsDiv.innerHTML = '';
+      cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+          <span>${item.name}</span>
+          <span>$${item.price}</span>
+          <button onclick="removeFromCart(${index})" class="btn-primary ml-2">Remove</button>
+        `;
+        cartItemsDiv.appendChild(itemDiv);
+      });
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+      document.getElementById('cart-modal').style.display = 'block';
+    }
+
+    function removeFromCart(index) {
+      const removedItem = cart.splice(index, 1)[0];
+      total -= removedItem.price;
+      updateCartButton();
+      showCart();
+    }
+
+    function closeCart() {
+      document.getElementById('cart-modal').style.display = 'none';
+    }
+
+    function checkout() {
+      alert(`Thank you for shopping at Sourav Collection! Your total is $${total.toFixed(2)}`);
+      cart = [];
+      total = 0;
+      updateCartButton();
+      closeCart();
+    }
+
+    document.getElementById('cart-btn').addEventListener('click', showCart);
+  </script>
+</body>
+</html>
+</content>
+</create_file>
